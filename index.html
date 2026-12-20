@@ -1,126 +1,132 @@
 <!DOCTYPE html>
-<html lang="ru" color-scheme="light">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0f172a">
-  <title>Заявка №853933 — кабинет покупателя</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <title>Кабинет покупателя</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4bd8'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h9' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <a href="#main" class="skip-link">Перейти к основному содержимому</a>
+  <a href="#main" class="skip-link">Перейти к содержимому</a>
 
-  <div class="page">
-    <header class="header">
-      <div class="container header-inner">
-        <div class="logo">Кабинет покупателя</div>
-        <div class="header-meta">
-          <span class="badge badge--muted">Учебный прототип</span>
-        </div>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Кабинет покупателя</span>
       </div>
-    </header>
+      <div class="user">
+        <span class="user-name" id="user-name"></span>
+        <span class="user-email" id="user-email"></span>
+      </div>
+    </div>
+  </header>
 
-    <main class="container" id="main" tabindex="-1">
-      <section class="hero">
-        <div class="hero-inner">
-          <div class="hero-text">
-            <h1>Заявка №<span class="order-number">853933</span></h1>
-            <p class="hero-sub">Статус обработки и реквизиты покупателя</p>
+  <main class="wrap" id="main" tabindex="-1">
+    <p class="placeholder" id="loading" role="status">Загружаем заявку…</p>
+    <p class="placeholder" id="load-error" role="alert" hidden>Не удалось загрузить заявку. Обновите страницу. При локальном запуске откройте приложение через HTTP-сервер, а не как файл.</p>
+    <noscript><p class="placeholder">Для просмотра заявки включите JavaScript.</p></noscript>
+
+    <div id="app" hidden>
+      <div class="demo">
+        <span>Демо: состояние заявки</span>
+        <div class="segmented" id="demo-states" role="group" aria-label="Демонстрационное состояние заявки"></div>
+      </div>
+
+      <div class="page-head">
+        <div>
+          <div class="title-row">
+            <h1 id="order-title"></h1>
+            <button type="button" class="link-btn" id="copy-number">Копировать номер</button>
           </div>
-          <div class="hero-status">
-            <div class="status-chip status-chip--processing">
-              <span class="chip-dot" aria-hidden="true"></span>
-              В подборе
-            </div>
-            <div class="progress-line">
-              <div class="progress-fill" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Прогресс обработки заявки: 9 из 10 позиций"></div>
-            </div>
-            <p class="progress-caption">9 из 10 позиций подобраны</p>
-          </div>
+          <div class="chips" id="chips"></div>
         </div>
-      </section>
+        <button type="button" class="btn btn--ghost" id="print">Распечатать</button>
+      </div>
 
-      <section class="payer">
-        <h2 class="section-title">Реквизиты покупателя</h2>
-        <dl class="payer-grid">
-          <div class="payer-item">
-            <dt>Наименование</dt>
-            <dd id="payer-name">ООО Учебный покупатель</dd>
-          </div>
-          <div class="payer-item">
-            <dt>ИНН</dt>
-            <dd id="payer-inn">0000000000</dd>
-          </div>
-          <div class="payer-item">
-            <dt>КПП</dt>
-            <dd id="payer-kpp">000000000</dd>
-          </div>
-          <div class="payer-item">
-            <dt>Адрес</dt>
-            <dd id="payer-address">Учебный адрес, дом 0</dd>
-          </div>
-          <div class="payer-item">
-            <dt>E-mail</dt>
-            <dd id="payer-email">buyer@example.com</dd>
-          </div>
-        </dl>
-        <p class="payer-note">Вымышленные учебные реквизиты. Не для реальных платежей.</p>
-      </section>
+      <div class="layout">
+        <section class="card status" id="status-card" aria-labelledby="status-title" aria-live="polite">
+          <h2 id="status-title"></h2>
+          <p class="muted" id="status-text"></p>
+          <ol class="steps" id="steps" aria-label="Этапы обработки заявки"></ol>
+          <dl class="next">
+            <div><dt>Что нужно от вас</dt><dd id="status-action"></dd></div>
+            <div><dt>Что будет дальше</dt><dd id="status-next"></dd></div>
+          </dl>
 
-      <section class="positions">
-        <div class="section-header">
-          <h2 class="section-title">Товарные позиции</h2>
-          <div class="totals">
-            <div class="total">
-              <span class="total-label">Итог по оценённым позициям</span>
-              <span class="total-value" id="total-sum">131 786 ₽</span>
+          <div class="reply" id="reply" hidden>
+            <p class="reply-question" id="reply-question"></p>
+            <form id="reply-form">
+              <fieldset>
+                <legend class="visually-hidden">Ваш ответ</legend>
+                <label><input type="radio" name="analog" value="Аналог подойдёт" required> Аналог подойдёт</label>
+                <label><input type="radio" name="analog" value="Нужна позиция строго по заявке"> Нужна позиция строго по заявке</label>
+              </fieldset>
+              <label class="field">Комментарий (необязательно)
+                <textarea name="comment" rows="2" maxlength="300"></textarea>
+              </label>
+              <button type="submit" class="btn btn--primary">Отправить ответ</button>
+              <p class="hint">Прототип: ответ сохраняется только в этом браузере.</p>
+            </form>
+            <div id="reply-sent" hidden>
+              <p>Ваш ответ: <strong id="reply-value"></strong></p>
+              <button type="button" class="link-btn" id="reply-edit">Изменить ответ</button>
             </div>
           </div>
-        </div>
-        <p class="positions-note">В заявке 10 позиций. 9 подобраны поставщиком, 1 позиция ожидает подбора. Итоговая сумма может измениться после подбора оставшейся позиции.</p>
-        <table class="positions-table" id="positions-table">
-          <thead>
-            <tr>
-              <th scope="col">Позиция заявки</th>
-              <th scope="col">Предложение поставщика</th>
-              <th scope="col">Кол-во</th>
-              <th scope="col">Ед.</th>
-              <th scope="col">Цена</th>
-              <th scope="col">Сумма</th>
-              <th scope="col">Срок отгрузки</th>
-              <th scope="col">Статус</th>
-            </tr>
-          </thead>
-          <tbody id="positions-tbody"></tbody>
-        </table>
-      </section>
+        </section>
 
-      <section class="invoice">
-        <div class="invoice-card">
-          <div class="invoice-head">
-            <h2 class="section-title">Счёт</h2>
-            <a href="/materials/invoice-demo.pdf" class="btn btn--primary" id="download-invoice" download>
-              <span class="btn-icon" aria-hidden="true">↓</span>
-              Скачать счёт DEMO-853933
+        <aside class="side">
+          <section class="card" aria-labelledby="total-title">
+            <h2 class="card-title" id="total-title">Итог по оценённым позициям</h2>
+            <p class="total-value" id="total-value"></p>
+            <p class="muted small" id="total-note"></p>
+            <a class="btn btn--primary btn--block" id="invoice-link">
+              <span>Скачать счёт <span id="invoice-number"></span></span>
             </a>
+            <p class="empty-box" id="invoice-empty">Счёт появится после подбора товаров.</p>
+            <p class="hint">Учебный PDF, не предназначен для оплаты.</p>
+          </section>
+
+          <section class="card" aria-labelledby="payer-title">
+            <h2 class="card-title" id="payer-title">Покупатель и плательщик</h2>
+            <dl class="payer" id="payer-list"></dl>
+            <p class="hint" id="payer-note"></p>
+          </section>
+        </aside>
+
+        <section class="card items" aria-labelledby="items-title">
+          <div class="items-head">
+            <h2 id="items-title">Позиции заявки</h2>
+            <button type="button" class="link-btn" id="export-csv">Скачать список (CSV)</button>
           </div>
-          <p class="invoice-desc">Учебный счёт в формате PDF. Документ не предназначен для реальной оплаты.</p>
-          <p class="invoice-meta">Номер счёта: <strong>DEMO-853933</strong> · Учебный документ</p>
-        </div>
-      </section>
-
-      <section class="timeline">
-        <h2 class="section-title">Ход обработки заявки</h2>
-        <ol class="timeline-list" id="timeline"></ol>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="container footer-inner">
-        <p class="footer-text">Учебный прототип кабинета покупателя. Все реквизиты и документы вымышленные.</p>
+          <div class="toolbar">
+            <div class="segmented" id="filters" role="group" aria-label="Фильтр позиций"></div>
+            <input type="search" class="search" id="search" placeholder="Название или артикул" aria-label="Поиск по позициям">
+          </div>
+          <table id="items-table">
+            <thead>
+              <tr>
+                <th scope="col">Ваша позиция и наше предложение</th>
+                <th scope="col">Кол-во</th>
+                <th scope="col" class="num">Цена</th>
+                <th scope="col" class="num">Сумма</th>
+                <th scope="col">Отгрузка</th>
+              </tr>
+            </thead>
+            <tbody id="items-body"></tbody>
+          </table>
+          <p class="empty-box" id="items-empty" hidden>Ничего не найдено. Измените запрос или фильтр.</p>
+        </section>
       </div>
-    </footer>
-  </div>
-  <script src="js/app.js"></script>
+    </div>
+  </main>
+
+  <footer class="wrap footer">Учебный прототип. Все реквизиты и документы вымышленные.</footer>
+
+  <div class="toast" id="toast" role="status"></div>
 </body>
 </html>
