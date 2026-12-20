@@ -26,7 +26,7 @@ function formatRubles(kopecks) {
   return rubles.toLocaleString("ru-RU", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
-  }) + " ₽";
+  }) + " ₽";
 }
 
 function renderOrder(data) {
@@ -40,6 +40,7 @@ function renderOrder(data) {
 
   const processingStatusEl = document.getElementById("processing-status");
   const progressBar = document.getElementById("progress-bar");
+  const progressContainer = document.querySelector(".status-progress");
   const progressText = document.getElementById("progress-text");
   const paymentStatusEl = document.getElementById("payment-status");
 
@@ -48,7 +49,9 @@ function renderOrder(data) {
   const progressPercent = Math.round((matchedCount / totalCount) * 100);
 
   processingStatusEl.textContent = STATUS_LABELS.matching;
-  progressBar.style.width = progressPercent + "%";
+  progressBar.style.transform = `scaleX(${progressPercent / 100})`;
+  progressContainer.setAttribute("aria-valuenow", progressPercent);
+  progressContainer.setAttribute("aria-label", `Прогресс обработки заявки: ${matchedCount} из ${totalCount} позиций`);
   progressText.textContent = matchedCount + " из " + totalCount + " позиций подобраны";
 
   paymentStatusEl.textContent = PAYMENT_LABELS[data.paymentStatus];
@@ -148,7 +151,7 @@ function init() {
       console.error(error);
       document.body.insertAdjacentHTML(
         "afterbegin",
-        '<div style="padding:20px;background:#fee2e2;border:1px solid #fecaca;color:#991b1b;border-radius:8px;margin:16px;">Ошибка загрузки данных: ' + escapeHtml(error.message) + "</div>"
+        '<div style="padding:20px;background:#fee2e2;border:1px solid #fecaca;color:#991b1b;border-radius:8px;margin:16px;"><strong>Ошибка загрузки данных:</strong> ' + escapeHtml(error.message) + '. <br><br>Попробуйте обновить страницу или проверить подключение к интернету.</div>'
       );
     });
 }
