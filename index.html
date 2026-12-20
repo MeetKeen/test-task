@@ -15,53 +15,51 @@
       <div class="container header-inner">
         <div class="logo">Кабинет покупателя</div>
         <div class="header-meta">
-          <span class="badge badge--info">Учебный прототип</span>
+          <span class="badge badge--muted">Учебный прототип</span>
         </div>
       </div>
     </header>
 
     <main class="container" id="main" tabindex="-1">
-      <section class="order-header">
-        <div class="order-number">
-          <h1>Заявка №<span id="order-number">853933</span></h1>
-          <p class="order-subtitle">Статус обработки заявки и реквизиты покупателя</p>
-        </div>
-        <div class="status-row">
-          <div class="status-card">
-            <div class="status-label">Обработка заявки</div>
-            <div class="status-value" id="processing-status">В подборе</div>
-            <div class="status-progress" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Прогресс обработки заявки: 9 из 10 позиций">
-              <div class="progress-bar" id="progress-bar"></div>
-            </div>
-            <div class="progress-text" id="progress-text">9 из 10 позиций подобраны</div>
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-text">
+            <h1>Заявка №<span class="order-number">853933</span></h1>
+            <p class="hero-sub">Статус обработки и реквизиты покупателя</p>
           </div>
-          <div class="status-card status-card--payment">
-            <div class="status-label">Оплата</div>
-            <div class="status-value status-value--unpaid" id="payment-status">Не оплачено</div>
+          <div class="hero-status">
+            <div class="status-chip status-chip--processing">
+              <span class="chip-dot" aria-hidden="true"></span>
+              В подборе
+            </div>
+            <div class="progress-line">
+              <div class="progress-fill" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Прогресс обработки заявки: 9 из 10 позиций"></div>
+            </div>
+            <p class="progress-caption">9 из 10 позиций подобраны</p>
           </div>
         </div>
       </section>
 
-      <section class="payer-card">
-        <h2>Реквизиты покупателя</h2>
-        <dl class="payer-details">
-          <div class="payer-row">
+      <section class="payer">
+        <h2 class="section-title">Реквизиты покупателя</h2>
+        <dl class="payer-grid">
+          <div class="payer-item">
             <dt>Наименование</dt>
             <dd id="payer-name">ООО Учебный покупатель</dd>
           </div>
-          <div class="payer-row">
+          <div class="payer-item">
             <dt>ИНН</dt>
             <dd id="payer-inn">0000000000</dd>
           </div>
-          <div class="payer-row">
+          <div class="payer-item">
             <dt>КПП</dt>
             <dd id="payer-kpp">000000000</dd>
           </div>
-          <div class="payer-row">
+          <div class="payer-item">
             <dt>Адрес</dt>
             <dd id="payer-address">Учебный адрес, дом 0</dd>
           </div>
-          <div class="payer-row">
+          <div class="payer-item">
             <dt>E-mail</dt>
             <dd id="payer-email">buyer@example.com</dd>
           </div>
@@ -69,11 +67,11 @@
         <p class="payer-note">Вымышленные учебные реквизиты. Не для реальных платежей.</p>
       </section>
 
-      <section class="positions-section">
+      <section class="positions">
         <div class="section-header">
-          <h2>Товарные позиции</h2>
+          <h2 class="section-title">Товарные позиции</h2>
           <div class="totals">
-            <div class="total-item">
+            <div class="total">
               <span class="total-label">Итог по оценённым позициям</span>
               <span class="total-value" id="total-sum">131 786 ₽</span>
             </div>
@@ -97,27 +95,29 @@
         </table>
       </section>
 
-      <section class="invoice-section">
+      <section class="invoice">
         <div class="invoice-card">
-          <h2>Счёт</h2>
-          <p class="invoice-desc">Скачайте учебный счёт в формате PDF. Документ не предназначен для реальной оплаты.</p>
-          <a href="/materials/invoice-demo.pdf" class="btn btn--primary" id="download-invoice" download>
-            <span class="btn-icon" aria-hidden="true">↓</span>
-            Скачать счёт DEMO-853933
-          </a>
+          <div class="invoice-head">
+            <h2 class="section-title">Счёт</h2>
+            <a href="/materials/invoice-demo.pdf" class="btn btn--primary" id="download-invoice" download>
+              <span class="btn-icon" aria-hidden="true">↓</span>
+              Скачать счёт DEMO-853933
+            </a>
+          </div>
+          <p class="invoice-desc">Учебный счёт в формате PDF. Документ не предназначен для реальной оплаты.</p>
           <p class="invoice-meta">Номер счёта: <strong>DEMO-853933</strong> · Учебный документ</p>
         </div>
       </section>
 
-      <section class="timeline-section">
-        <h2>Ход обработки заявки</h2>
-        <ol class="timeline" id="timeline"></ol>
+      <section class="timeline">
+        <h2 class="section-title">Ход обработки заявки</h2>
+        <ol class="timeline-list" id="timeline"></ol>
       </section>
     </main>
 
     <footer class="footer">
       <div class="container footer-inner">
-        <p>Учебный прототип кабинета покупателя. Все реквизиты и документы вымышленные.</p>
+        <p class="footer-text">Учебный прототип кабинета покупателя. Все реквизиты и документы вымышленные.</p>
       </div>
     </footer>
   </div>
